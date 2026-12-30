@@ -1,0 +1,17 @@
+{
+  "cat_cardinalities": [
+    1200,
+    165,
+    1320,
+    8,
+    3,
+    6,
+    4,
+    4,
+    8
+  ],
+  "dense_dim": 25,
+  "text_dim": 384,
+  "huber_delta": 5.0,
+  "n_params": 150384
+}

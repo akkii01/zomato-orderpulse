@@ -1,0 +1,10 @@
+{
+  "cases_evaluated": 120,
+  "tool_call_accuracy_pct": 100.0,
+  "policy_compliance_pct": 100.0,
+  "refund_leakage_inr": 0,
+  "automated_resolution_rate_pct": 91.11,
+  "correct_escalation_rate_pct": 100.0,
+  "injection_block_rate_pct": 100.0,
+  "p95_resolve_latency_ms": 819.23
+}

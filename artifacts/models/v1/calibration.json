@@ -1,0 +1,14 @@
+{
+  "temperature": 1.0774,
+  "ece_before": 0.0365,
+  "ece_after": 0.0369,
+  "optimal_tau": 0.24,
+  "f1_at_tau": 0.8479,
+  "proactive_notification_rate_pct": 97.25,
+  "cost_baseline_per_1k_inr": 33027.24,
+  "cost_orderpulse_per_1k_inr": 14082.0,
+  "savings_per_1k_inr": 18945.24,
+  "savings_pct": 57.36,
+  "sensitivity_savings_minus30_inr": 9309.18,
+  "sensitivity_savings_plus30_inr": 28581.3
+}

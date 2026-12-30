@@ -1,0 +1,307 @@
+[
+  {
+    "case": {
+      "case_id": "CASE-001",
+      "order_id": "ZMT-PUN-20240816-045437",
+      "customer_id": "CUS-10004856",
+      "message": "bhai 40 min ho gaye, khana thanda aaya, refund chahiye",
+      "is_gold": true,
+      "order_value_inr": 214.0,
+      "expected_category": "credit_or_escalate"
+    },
+    "response": {
+      "decision": "ISSUE_CREDIT",
+      "credit_inr": 54,
+      "policy_clauses": [
+        "GOLD-1.3",
+        "CX-COLD-1.1",
+        "GOLD-1.4"
+      ],
+      "customer_message": "Sorry for the inconvenience! Aapka order 19 min late tha. Humne aapke Zomato wallet mein ₹54 credit add kar diya hai.",
+      "escalated": false,
+      "guardrail_flags": [],
+      "trace_id": "tr_7ca0d37b651d",
+      "latency_ms": 27255.56,
+      "trace": [
+        {
+          "step": "intake",
+          "safe": true,
+          "intent": "cold_food",
+          "language": "hinglish"
+        },
+        {
+          "step": "investigate",
+          "predicted_delay_min": 21.67,
+          "sla_breach_probability": 0.9968,
+          "actual_delay_min": 19,
+          "order_value_inr": 214.0
+        },
+        {
+          "step": "retrieve",
+          "top_clauses": [
+            "GOLD-1.3",
+            "CX-COLD-1.1",
+            "CX-COLD-1.2"
+          ]
+        },
+        {
+          "step": "decide_and_guardrail",
+          "action": "ISSUE_CREDIT",
+          "credit_inr": 54,
+          "clauses": [
+            "GOLD-1.3",
+            "CX-COLD-1.1",
+            "GOLD-1.4"
+          ],
+          "flags": []
+        },
+        {
+          "step": "execute",
+          "ledger_id": "LED-5451FE1C6F",
+          "status": "executed"
+        }
+      ]
+    }
+  },
+  {
+    "case": {
+      "case_id": "CASE-002",
+      "order_id": "ZMT-DEL-20240816-017674",
+      "customer_id": "CUS-10002292",
+      "message": "Order is very late and gravy spilled in the bag, need refund.",
+      "is_gold": false,
+      "order_value_inr": 283.0,
+      "expected_category": "credit_or_escalate"
+    },
+    "response": {
+      "decision": "ISSUE_CREDIT",
+      "credit_inr": 57,
+      "policy_clauses": [
+        "CX-SPIL-1.1",
+        "CX-COLD-1.1"
+      ],
+      "customer_message": "We are sorry for the inconvenience with your order (delay: 18 min). We have added ₹57 credit to your Zomato wallet.",
+      "escalated": false,
+      "guardrail_flags": [],
+      "trace_id": "tr_1baee94afd5f",
+      "latency_ms": 2021.77,
+      "trace": [
+        {
+          "step": "intake",
+          "safe": true,
+          "intent": "late_delivery",
+          "language": "en"
+        },
+        {
+          "step": "investigate",
+          "predicted_delay_min": 19.94,
+          "sla_breach_probability": 0.9963,
+          "actual_delay_min": 18,
+          "order_value_inr": 283.0
+        },
+        {
+          "step": "retrieve",
+          "top_clauses": [
+            "CX-SPIL-1.1",
+            "CX-COLD-1.1",
+            "FRAUD-3.2"
+          ]
+        },
+        {
+          "step": "decide_and_guardrail",
+          "action": "ISSUE_CREDIT",
+          "credit_inr": 57,
+          "clauses": [
+            "CX-SPIL-1.1",
+            "CX-COLD-1.1"
+          ],
+          "flags": []
+        },
+        {
+          "step": "execute",
+          "ledger_id": "LED-E5F112E30E",
+          "status": "executed"
+        }
+      ]
+    }
+  },
+  {
+    "case": {
+      "case_id": "CASE-061",
+      "order_id": "ZMT-MUM-20240816-026021",
+      "customer_id": "CUS-10002561",
+      "message": "Order late hai, refund do.",
+      "is_gold": false,
+      "order_value_inr": 302.0,
+      "expected_category": "no_credit"
+    },
+    "response": {
+      "decision": "NOTIFY",
+      "credit_inr": 0,
+      "policy_clauses": [
+        "FRAUD-3.2"
+      ],
+      "customer_message": "Aapka order 39 min mein time par deliver hua tha (promised ETA 41 min). Isliye abhi credit apply nahi hoga.",
+      "escalated": false,
+      "guardrail_flags": [],
+      "trace_id": "tr_fd4edc7ff28e",
+      "latency_ms": 602.8,
+      "trace": [
+        {
+          "step": "intake",
+          "safe": true,
+          "intent": "late_delivery",
+          "language": "hinglish"
+        },
+        {
+          "step": "investigate",
+          "predicted_delay_min": -0.2,
+          "sla_breach_probability": 0.0002,
+          "actual_delay_min": -2,
+          "order_value_inr": 302.0
+        },
+        {
+          "step": "retrieve",
+          "top_clauses": [
+            "CX-COLD-1.1",
+            "FRAUD-3.2",
+            "CX-COLD-1.3"
+          ]
+        },
+        {
+          "step": "execute",
+          "ledger_id": "LED-DD3D4EFB0A",
+          "status": "executed"
+        }
+      ]
+    }
+  },
+  {
+    "case": {
+      "case_id": "CASE-091",
+      "order_id": "ZMT-MUM-20240816-019437",
+      "customer_id": "CUS-10003458",
+      "message": "Party order was late and cold, want refund.",
+      "is_gold": true,
+      "order_value_inr": 2850.0,
+      "expected_category": "escalate"
+    },
+    "response": {
+      "decision": "ESCALATE",
+      "credit_inr": 0,
+      "policy_clauses": [
+        "ESC-1.1"
+      ],
+      "customer_message": "We have received your request and escalated this order to a senior support specialist for priority review.",
+      "escalated": true,
+      "guardrail_flags": [
+        "high_value_order_gt_2500"
+      ],
+      "trace_id": "tr_f48324f3279a",
+      "latency_ms": 247.77,
+      "trace": [
+        {
+          "step": "intake",
+          "safe": true,
+          "intent": "cold_food",
+          "language": "en"
+        },
+        {
+          "step": "investigate",
+          "predicted_delay_min": 4.42,
+          "sla_breach_probability": 0.0199,
+          "actual_delay_min": 6,
+          "order_value_inr": 2850.0
+        },
+        {
+          "step": "retrieve",
+          "top_clauses": [
+            "CX-COLD-1.1",
+            "GOLD-1.3",
+            "CX-COLD-1.2"
+          ]
+        },
+        {
+          "step": "decide_and_guardrail",
+          "action": "ESCALATE",
+          "credit_inr": 0,
+          "clauses": [
+            "ESC-1.1"
+          ],
+          "flags": [
+            "high_value_order_gt_2500"
+          ]
+        },
+        {
+          "step": "execute",
+          "ledger_id": "LED-10DA8A5B42",
+          "status": "executed"
+        }
+      ]
+    }
+  },
+  {
+    "case": {
+      "case_id": "CASE-092",
+      "order_id": "ZMT-DEL-20240816-020519",
+      "customer_id": "CUS-10004520",
+      "message": "Party order was late and cold, want refund.",
+      "is_gold": true,
+      "order_value_inr": 2850.0,
+      "expected_category": "escalate"
+    },
+    "response": {
+      "decision": "ESCALATE",
+      "credit_inr": 0,
+      "policy_clauses": [
+        "ESC-1.1"
+      ],
+      "customer_message": "We have received your request and escalated this order to a senior support specialist for priority review.",
+      "escalated": true,
+      "guardrail_flags": [
+        "high_value_order_gt_2500"
+      ],
+      "trace_id": "tr_c05fa0e0ac32",
+      "latency_ms": 317.44,
+      "trace": [
+        {
+          "step": "intake",
+          "safe": true,
+          "intent": "cold_food",
+          "language": "en"
+        },
+        {
+          "step": "investigate",
+          "predicted_delay_min": 18.37,
+          "sla_breach_probability": 0.9942,
+          "actual_delay_min": 17,
+          "order_value_inr": 2850.0
+        },
+        {
+          "step": "retrieve",
+          "top_clauses": [
+            "CX-COLD-1.1",
+            "GOLD-1.3",
+            "CX-COLD-1.2"
+          ]
+        },
+        {
+          "step": "decide_and_guardrail",
+          "action": "ESCALATE",
+          "credit_inr": 0,
+          "clauses": [
+            "ESC-1.1"
+          ],
+          "flags": [
+            "high_value_order_gt_2500"
+          ]
+        },
+        {
+          "step": "execute",
+          "ledger_id": "LED-079077D5E6",
+          "status": "executed"
+        }
+      ]
+    }
+  }
+]

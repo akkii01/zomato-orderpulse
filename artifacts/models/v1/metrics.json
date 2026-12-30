@@ -1,0 +1,10 @@
+{
+  "version": "v1",
+  "n_params": 150384,
+  "huber_delta": 5.0,
+  "test_mae": 2.0645,
+  "test_rmse": 2.6092,
+  "test_pr_auc": 0.9632,
+  "test_f1": 0.8898,
+  "train_time_s": 167.99
+}

@@ -1,0 +1,17 @@
+{
+  "linear_ridge": {
+    "mae": 5.3725,
+    "rmse": 6.7023
+  },
+  "logistic_regression": {
+    "pr_auc": 0.6204,
+    "f1": 0.5844
+  },
+  "lightgbm": {
+    "mae": 2.9214,
+    "rmse": 3.9473,
+    "pr_auc": 0.9142,
+    "f1": 0.8196
+  },
+  "runtime_s": 311.2
+}
